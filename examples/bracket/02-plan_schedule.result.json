@@ -1,0 +1,232 @@
+{
+ "schema": "schedule-result/1",
+ "status": "ok",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "assumptions": [
+  {
+   "pointer": "/destination",
+   "value": "US_EAST",
+   "why": {
+    "en": "The record names the United States without a coast. The East Coast takes longer by sea.",
+    "zh": "记录只写了美国，没写哪一岸。按东岸算，海运更久。"
+   }
+  },
+  {
+   "pointer": "/product",
+   "value": "none or false",
+   "fields": [
+    "sheet_metal",
+    "printed_3d",
+    "molded_parts",
+    "vacuum_cast_parts",
+    "silicone_parts",
+    "cables",
+    "soft_case",
+    "cosmetic_finish",
+    "circuit_board",
+    "electronics_not_in_stock",
+    "radio",
+    "battery",
+    "approval_tests",
+    "running_test",
+    "packaging",
+    "inspection"
+   ],
+   "why": {
+    "en": "Not stated, so counted as not part of the product.",
+    "zh": "没写，按没有算。"
+   }
+  }
+ ],
+ "warnings": [],
+ "not_included": [
+  "contract, 5 to 15 working days",
+  "freight booking",
+  "export papers that the carrier does not do"
+ ],
+ "questions": [
+  {
+   "to": "buyer",
+   "en": "How many days for: Test and drawing changes?",
+   "zh": "“测试和改图”要几天？",
+   "why": {
+    "en": "10 days are counted. That number is a guess.",
+    "zh": "现在按 10 天算，这个数是猜的。"
+   },
+   "duration_id": "test"
+  },
+  {
+   "to": "factory",
+   "en": "How many days for: Factory review of the design?",
+   "zh": "“工厂审图”要几天？",
+   "why": {
+    "en": "3 days are counted. That number is partly a guess.",
+    "zh": "现在按 3 天算，这个数有一部分是猜的。"
+   },
+   "duration_id": "dfm"
+  },
+  {
+   "to": "buyer",
+   "en": "Does the product have any of these: sheet metal parts, 3D printed parts, molded parts, vacuum-cast parts, silicone parts, cables, a soft case, visible surfaces that must match and be free of marks, circuit boards, electronic parts that are not in stock, radio, battery, approval tests still to be done, a running test before packing, printed packaging, inspection before shipment?",
+   "zh": "产品有没有这些：钣金件、3D 打印件、注塑件、真空复模件、硅胶件、线束、软包、颜色要一致、不能有痕迹的外观面、电路板、非现货电子元件、无线、电池、还没做的认证测试、出货前老化测试、定制包装、出货前验货？",
+   "why": {
+    "en": "Each one can move the arrival date.",
+    "zh": "每一项都可能改变到货日。"
+   },
+   "about": "product"
+  }
+ ],
+ "next_step": {
+  "en": "Send the dates to the factory and ask it to confirm each one.",
+  "zh": "把日期发给工厂，请它逐条确认。"
+ },
+ "answer": {
+  "feasible": true,
+  "needed_by": "2027-07-15",
+  "start_date": "2027-03-01",
+  "typical": {
+   "arrival": "2027-05-16",
+   "calendar_days": 76,
+   "days_late": 0,
+   "latest_start": "2027-04-26"
+  },
+  "with_margin": {
+   "arrival": "2027-07-05",
+   "calendar_days": 126,
+   "days_late": 0,
+   "latest_start": "2027-03-11"
+  },
+  "reserve_days": 50
+ },
+ "critical_path": [
+  "dfm",
+  "payP1",
+  "build1",
+  "sample1",
+  "test1",
+  "payB",
+  "make",
+  "finishB",
+  "payF",
+  "freight"
+ ],
+ "options_that_meet_date_with_margin": [],
+ "closest_option": null,
+ "combinations_tried": 0,
+ "what_if": [
+  {
+   "id": "cosmetic_finish",
+   "days_later": 187,
+   "arrival_typical": "2027-11-19"
+  },
+  {
+   "id": "one_more_prototype_round",
+   "days_later": 41,
+   "arrival_typical": "2027-06-26"
+  },
+  {
+   "id": "customs_documents",
+   "days_later": 2,
+   "arrival_typical": "2027-05-18"
+  },
+  {
+   "id": "customs_full_examination",
+   "days_later": 12,
+   "arrival_typical": "2027-05-28"
+  }
+ ],
+ "steps": [
+  {
+   "id": "dfm",
+   "end": "2027-03-03",
+   "end_margin": "2027-03-05"
+  },
+  {
+   "id": "payP1",
+   "end": "2027-03-08",
+   "end_margin": "2027-03-10"
+  },
+  {
+   "id": "build1",
+   "end": "2027-03-24",
+   "end_margin": "2027-04-02"
+  },
+  {
+   "id": "sample1",
+   "end": "2027-03-28",
+   "end_margin": "2027-04-06"
+  },
+  {
+   "id": "test1",
+   "end": "2027-04-09",
+   "end_margin": "2027-05-20"
+  },
+  {
+   "id": "payB",
+   "end": "2027-04-14",
+   "end_margin": "2027-05-25"
+  },
+  {
+   "id": "make",
+   "end": "2027-04-26",
+   "end_margin": "2027-06-10"
+  },
+  {
+   "id": "finishB",
+   "end": "2027-05-08",
+   "end_margin": "2027-06-22"
+  },
+  {
+   "id": "payF",
+   "end": "2027-05-12",
+   "end_margin": "2027-06-25"
+  },
+  {
+   "id": "freight",
+   "end": "2027-05-16",
+   "end_margin": "2027-07-05"
+  }
+ ],
+ "closures": [
+  {
+   "reason": "Qingming",
+   "from": "2027-04-03",
+   "to": "2027-04-05"
+  },
+  {
+   "reason": "Labor Day",
+   "from": "2027-05-01",
+   "to": "2027-05-05"
+  },
+  {
+   "reason": "Dragon Boat",
+   "from": "2027-06-09",
+   "to": "2027-06-09"
+  }
+ ],
+ "evidence": {
+  "durations_used": 8,
+  "sourced": 6,
+  "user": 0,
+  "partly_guess": 1,
+  "guess": 1
+ },
+ "corrections": [],
+ "names_zh": {
+  "Left bracket": "左支架",
+  "Right bracket": "右支架",
+  "Bracket set": "支架套装"
+ },
+ "inputs_used": {
+  "note": "as sent, plus the assumptions"
+ },
+ "omitted": {
+  "record_changes": "left out",
+  "from_project": 7,
+  "accuracy": "left out",
+  "human_decisions": 2,
+  "deadlines": 1
+ },
+ "omitted_note": "Call again with \"detail\": \"detailed\" for the rest."
+}

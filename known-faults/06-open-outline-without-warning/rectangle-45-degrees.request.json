@@ -1,0 +1,14 @@
+{
+ "parts": [
+  {
+   "file": "rectangle-45-degrees.dxf",
+   "material": "AL_5052",
+   "thickness_mm": 2
+  }
+ ],
+ "quantities": [
+  50
+ ],
+ "destination": "DE",
+ "freight": "ex_works"
+}

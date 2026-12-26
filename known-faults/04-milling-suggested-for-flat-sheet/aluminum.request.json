@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {
+   "process": "laser_cut_plastic_or_wood",
+   "material": "AL_6061",
+   "length_mm": 90,
+   "width_mm": 55,
+   "thickness_mm": 3
+  }
+ ],
+ "quantities": [
+  100
+ ],
+ "destination": "DE",
+ "freight": "ex_works"
+}

@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {
+   "file": "long-u-3mm.step",
+   "material": "AL_6061"
+  }
+ ],
+ "quantities": [
+  20
+ ],
+ "destination": "US",
+ "freight": "ex_works"
+}

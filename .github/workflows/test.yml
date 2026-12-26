@@ -1,0 +1,46 @@
+# Builds the programs and the pages, checks that the committed schema and skills match the source, and runs all tests.
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Fixed images. The label ubuntu-latest changes its system. Both images hold Google Chrome or Microsoft Edge, which the page tests need.
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run package
+      # The examples are left out: their result names the age of the duty rates in days, so it changes with the date.
+      - name: Committed schema and skills match the source
+        run: git diff --exit-code --stat -- schema skills
+      - name: The source is formatted
+        run: npx --no-install prettier --check "src/**/*.mjs"
+      - run: npm test
+      # Prints every known fault. Fails only when a fault marked as corrected is back.
+      - run: node known-faults/check.mjs
+      # The README states Node.js 22 or newer for the finished programs. The build above uses 24.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: The finished programs run with Node.js 22
+        shell: bash
+        run: |
+          node ruan.mjs estimate_cost examples/enclosure/01-estimate_cost.request.json --format md
+          node src/test/mcp.test.mjs

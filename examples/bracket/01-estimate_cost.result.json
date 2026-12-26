@@ -1,0 +1,141 @@
+{
+ "schema": "cost-result/1",
+ "status": "ok",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "assumptions": [
+  {
+   "pointer": "/parts/0/tolerance_mm",
+   "value": "standard"
+  },
+  {
+   "pointer": "/parts/1/tolerance_mm",
+   "value": "standard"
+  },
+  {
+   "pointer": "/customs/class",
+   "value": "parts_by_material"
+  }
+ ],
+ "warnings": [],
+ "not_included": [
+  "prototypes",
+  "fixtures",
+  "inspection",
+  "certification",
+  "cargo insurance",
+  "bank fees",
+  "Chinese VAT",
+  "courier surcharges for pallets and addresses"
+ ],
+ "questions": [
+  {
+   "to": "factory",
+   "en": "Ask one factory for a quotation of this order.",
+   "zh": "请一家工厂给这一单报价。",
+   "why": {
+    "en": "Spread of published prices, milling, factory: up to $141.73 more per product.",
+    "zh": "公开价的散布，铣削，工厂可能让每套多 $141.73。"
+   }
+  }
+ ],
+ "next_step": {
+  "en": "Get one real price: an online platform shows it at once from the file, a factory needs a few days. Then compare it with the range.",
+  "zh": "先拿一个真实价格：线上平台传文件当场出价，工厂要等几天。然后和区间比。"
+ },
+ "answer": {
+  "quantity": 50,
+  "currency": "USD",
+  "freight_mode": "courier",
+  "destination": "US",
+  "seller": "not_stated",
+  "online_platform": {
+   "reference_only": true,
+   "delivered_per_product": {
+    "value": 139.43,
+    "low": 66.65,
+    "high": 338.35
+   },
+   "delivered_order": 6971.31,
+   "factory_per_product": 58.28,
+   "factory_per_product_low": 21.05,
+   "factory_per_product_high": 173.25,
+   "factory_order": 2913.76,
+   "import_vat_not_included": 0
+  },
+  "factory": {
+   "reference_only": true,
+   "delivered_per_product": {
+    "value": 121.22,
+    "low": 59.61,
+    "high": 369.38
+   },
+   "delivered_order": 6060.82,
+   "factory_per_product": 48.89,
+   "factory_per_product_low": 16.81,
+   "factory_per_product_high": 194.38,
+   "factory_order": 2444.51,
+   "import_vat_not_included": 0
+  },
+  "why_prices_differ": {
+   "en": "The platform price is 1.2 times the factory price, mostly because of machining: it charges every piece nearly like a single one. In its published quote one milled part falls only from 72 to 39 USD between 1 and 20 pieces. A factory spreads programming and setup over the batch. The platform price does not count the holes: no published price shows what they cost there.",
+   "zh": "平台价是工厂价的 1.2 倍，主要差在加工：平台每件都按接近单件的价收，公开报价里同一个铣件从 1 件到 20 件只从 72 美元降到 39 美元。工厂把编程和开机摊到整批。平台价没有算孔，公开价里没有。"
+  },
+  "lines_without_price": 0
+ },
+ "priced": [
+  "Left bracket: CNC milling, Aluminum 6061, 80 × 50 × 20 mm, 4 holes, 2 of them tapped, anodize, clear, 45% of the block remains, 2 per product. 11.42 USD each at the factory",
+  "Right bracket: CNC milling, Aluminum 6061, 80 × 50 × 20 mm, 4 holes, 2 of them tapped, anodize, clear, 45% of the block remains, 2 per product. 11.42 USD each at the factory"
+ ],
+ "details_for": "factory",
+ "other_quantities": [],
+ "rates_read_on": "2026-12-24",
+ "range": {
+  "is_probability": false,
+  "all_rates_favorable": 24.43,
+  "all_rates_unfavorable": 1538.89
+ },
+ "top_uncertainties": [
+  {
+   "rate_id": "xMillFa",
+   "name": {
+    "en": "Spread of published prices, milling, factory",
+    "zh": "公开价的散布，铣削，工厂"
+   },
+   "evidence": "sourced",
+   "value": 1,
+   "unit": "×",
+   "per_product": [
+    -54.39,
+    141.73
+   ],
+   "ask": "factory"
+  }
+ ],
+ "accuracy": "Real prices usually lie in this range per product, without freight: online platform: $21.05 to $173, factory: $16.81 to $194. Milling, online platform: 12 of 12 published prices from 4 websites lie inside such a range. 2 of these prices were kept aside to test the method, and 2 of them lie inside. Milling, factory: 17 of 18 published prices from 8 websites lie inside such a range. 3 of these prices were kept aside to test the method, and 3 of them lie inside. No quotation that a factory sent for a real order has been compared yet.",
+ "chinese_vat": "export_without_vat",
+ "names_zh": {
+  "Left bracket": "左支架",
+  "Right bracket": "右支架",
+  "Bracket set": "支架套装"
+ },
+ "omitted": {
+  "record_changes": "left out",
+  "from_project": 9,
+  "savings": 4,
+  "parts": 2,
+  "evidence.note": "left out",
+  "questions": 4,
+  "assumptions": 4,
+  "alternatives": 5,
+  "duty": "left out",
+  "freight_weight": "left out",
+  "corrections": 2,
+  "evidence": "left out",
+  "first_order": "left out",
+  "inputs_used": "left out",
+  "top_uncertainties": 2,
+  "lines_order_usd": 10
+ },
+ "omitted_note": "Call again with \"detail\": \"detailed\" for the rest."
+}

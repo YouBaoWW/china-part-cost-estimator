@@ -1,0 +1,8 @@
+# Built by "npm run build" and "npm run package". Finished files are attached to each release.
+node_modules/
+/ruan.mjs
+/ruan-mcp.mjs
+/*.html
+/skills/*.zip
+# Lists of private part files, for tests of the maintainers.
+real-files.json

@@ -1,0 +1,11 @@
+{
+ "material": "AL_5052",
+ "length_mm": 240,
+ "width_mm": 160,
+ "thickness_mm": 1.5,
+ "quantities": [
+  50
+ ],
+ "destination": "US",
+ "freight": "courier"
+}

@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {
+   "process": "vacuum_casting",
+   "length_mm": 100,
+   "width_mm": 60,
+   "height_mm": 30,
+   "volume_percent": 20
+  }
+ ],
+ "quantities": [
+  2
+ ],
+ "destination": "DE",
+ "freight": "ex_works"
+}

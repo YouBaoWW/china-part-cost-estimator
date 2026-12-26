@@ -1,0 +1,20 @@
+{
+ "parts": [
+  {
+   "file": "z-shape.step",
+   "material": "POM"
+  },
+  {
+   "process": "cnc_milling",
+   "material": "POM",
+   "length_mm": 60,
+   "width_mm": 40,
+   "height_mm": 10
+  }
+ ],
+ "quantities": [
+  20
+ ],
+ "destination": "US",
+ "freight": "ex_works"
+}

@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {
+   "file": "channel.step",
+   "material": "POM"
+  }
+ ],
+ "quantities": [
+  20
+ ],
+ "destination": "US",
+ "freight": "ex_works"
+}

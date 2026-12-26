@@ -1,0 +1,19 @@
+{
+ "parts": [
+  {
+   "process": "cnc_milling",
+   "material": "AL_6061",
+   "length_mm": 3,
+   "width_mm": 2,
+   "height_mm": 1,
+   "holes": 4,
+   "hole_diameter_mm": 0.177
+  }
+ ],
+ "quantities": [
+  25
+ ],
+ "destination": "US",
+ "freight": "ex_works",
+ "seller": "factory"
+}

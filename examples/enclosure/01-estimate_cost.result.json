@@ -1,0 +1,176 @@
+{
+ "schema": "cost-result/1",
+ "status": "ok",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "assumptions": [
+  {
+   "pointer": "/parts/0/tolerance_mm",
+   "value": "standard"
+  },
+  {
+   "pointer": "/customs/class",
+   "value": "parts_by_material"
+  },
+  {
+   "pointer": "/chinese_vat",
+   "value": "export_without_vat"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "ITEM_WITHOUT_PRICE",
+   "pointer": "/bought_items/0",
+   "detail": {
+    "en": "Cover screw: no price. It is not in any total.",
+    "zh": "Cover screw：没有价格，没有计入任何合计。"
+   }
+  },
+  {
+   "code": "ITEM_WITHOUT_WEIGHT",
+   "pointer": "/bought_items/0/weight_kg",
+   "detail": {
+    "en": "Cover screw: no weight was given. It counts as 0 kg, so the freight is too low. State weight_kg.",
+    "zh": "Cover screw：没给重量，按 0 公斤算，运费会偏低。请填 weight_kg。"
+   }
+  },
+  {
+   "code": "FREIGHT_IS_LARGE",
+   "detail": {
+    "en": "Freight is 68% of the total. Get a freight quotation first.",
+    "zh": "运费占合计的 68%，请先问运费。"
+   }
+  }
+ ],
+ "not_included": [
+  "prototypes",
+  "fixtures",
+  "inspection",
+  "certification",
+  "cargo insurance",
+  "bank fees",
+  "Chinese VAT",
+  "import VAT",
+  "courier surcharges for pallets and addresses",
+  "Cover screw (no price)"
+ ],
+ "questions": [
+  {
+   "to": "supplier",
+   "en": "Cover screw: unit price, one-time cost and weight?",
+   "zh": "Cover screw：单价、一次性费用和重量是多少？",
+   "why": {
+    "en": "It is not in any total.",
+    "zh": "没有计入合计。"
+   }
+  }
+ ],
+ "next_step": {
+  "en": "Ask one forwarder for the price of this shipment, and whether customs clearance and duty are in it. It moves the result most. Then call again with the answer.",
+  "zh": "请一家货代报这票货的价，并写明含不含清关和关税。这一项对结果影响最大。拿到以后填进来再算一次。"
+ },
+ "answer": {
+  "quantity": 50,
+  "currency": "USD",
+  "freight_mode": "courier",
+  "destination": "NL",
+  "seller": "not_stated",
+  "online_platform": {
+   "delivered_per_product": {
+    "value": 17.46,
+    "low": 10.92,
+    "high": 23.01
+   },
+   "delivered_order": 873.12,
+   "factory_per_product": 2.8,
+   "factory_per_product_low": 1.51,
+   "factory_per_product_high": 7.58,
+   "factory_order": 140.09,
+   "import_vat_not_included": 179.68
+  },
+  "factory": {
+   "delivered_per_product": {
+    "value": 19.73,
+    "low": 12.97,
+    "high": 26.55
+   },
+   "delivered_order": 986.7,
+   "factory_per_product": 4.94,
+   "factory_per_product_low": 2.73,
+   "factory_per_product_high": 11.61,
+   "factory_order": 247.24,
+   "import_vat_not_included": 203.53
+  },
+  "why_prices_differ": {
+   "en": "The factory price is 1.8 times the platform price, mostly because the factory adds overhead, profit, a surcharge for export orders and packing to its rates. The published platform price is a final price. Setup and minimum charges make 28% of the gap at 50 products.",
+   "zh": "工厂价是平台价的 1.8 倍，主要差在工厂要另加管理费、利润、外销加价和包装，平台公开的已经是最终价。50 套时，开机费和最低收费占差价的 28%。"
+  },
+  "lines_without_price": 1,
+  "check_first": [
+   "ITEM_WITHOUT_WEIGHT"
+  ]
+ },
+ "priced": [
+  "Housing: Sheet metal, Aluminum 5052, 1.5 mm, flat size 204.7 × 154.7 mm, 4 bends, 4 holes, powder coat. 4.62 USD each at the factory"
+ ],
+ "without_price": [
+  {
+   "id": "P3",
+   "missing": "price",
+   "en": "Cover screw",
+   "zh": "盖板螺丝"
+  }
+ ],
+ "details_for": "factory",
+ "other_quantities": [],
+ "rates_read_on": "2026-12-24",
+ "range": {
+  "is_probability": false,
+  "all_rates_favorable": 8.54,
+  "all_rates_unfavorable": 55.51
+ },
+ "top_uncertainties": [
+  {
+   "rate_id": "courier",
+   "name": {
+    "en": "Courier price against the DHL list",
+    "zh": "快递价相对 DHL 价目"
+   },
+   "evidence": "sourced",
+   "value": 100,
+   "unit": "%",
+   "per_product": [
+    -6.36,
+    2.12
+   ],
+   "ask": "forwarder"
+  }
+ ],
+ "chinese_vat": "export_without_vat",
+ "names_zh": {
+  "Housing": "外壳",
+  "Sensor": "传感器",
+  "Cover screw": "盖板螺丝",
+  "Sensor enclosure": "传感器外壳"
+ },
+ "omitted": {
+  "record_changes": "left out",
+  "from_project": 4,
+  "evidence.note": "left out",
+  "questions": 5,
+  "alternatives": 5,
+  "duty": "left out",
+  "freight_weight": "left out",
+  "savings": 2,
+  "assumptions": 2,
+  "corrections": 2,
+  "evidence": "left out",
+  "first_order": "left out",
+  "parts": 1,
+  "inputs_used": "left out",
+  "top_uncertainties": 2,
+  "lines_order_usd": 10,
+  "accuracy": "left out"
+ },
+ "omitted_note": "Call again with \"detail\": \"detailed\" for the rest."
+}

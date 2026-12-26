@@ -1,0 +1,80 @@
+name: Real quotation to compare
+description: A price that a factory or an online platform really gave, to compare with the estimate.
+title: "Quotation: "
+labels: ["quotation"]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. The name of the seller is not needed. Leave out names, addresses, e-mail addresses, order numbers and bank details. 中文也可以。
+  - type: dropdown
+    id: seller
+    attributes:
+      label: Kind of seller
+      options:
+        - Factory
+        - Online platform with an instant price
+        - 3D printing service
+        - Agent or trading company
+        - Not known
+    validations:
+      required: true
+  - type: textarea
+    id: part
+    attributes:
+      label: Part
+      description: Process, material and grade, outside size in mm, thickness or remaining material, bends, holes, tolerances tighter than 0.1 mm, finish. A STEP or DXF file inside a ZIP helps, if you may publish it.
+      placeholder: |
+        Sheet metal, aluminum 5052, 1.5 mm
+        Flat size 205 × 155 mm, 4 bends, 4 holes of 3.4 mm
+        Powder coat, black
+    validations:
+      required: true
+  - type: input
+    id: quantity
+    attributes:
+      label: Quantity
+      placeholder: 50 pieces
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price and currency
+      placeholder: 6.20 USD per piece
+    validations:
+      required: true
+  - type: textarea
+    id: included
+    attributes:
+      label: Included in the price
+      description: Setup, fixtures, finish, packing, freight and to which place, import duty, Chinese VAT.
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: Month of the quotation
+      placeholder: December 2026
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: State
+      options:
+        - Quotation only
+        - Ordered and paid
+        - Delivered
+    validations:
+      required: true
+  - type: textarea
+    id: estimate
+    attributes:
+      label: Estimate of the program
+      description: Request and first line of the result, if you have run it.
+  - type: checkboxes
+    id: use
+    attributes:
+      label: Use
+      options:
+        - label: This price may be used to test or to set the rates of this program, and may appear in its files.

@@ -1,0 +1,15 @@
+{
+ "parts": [
+  {
+   "file": "window-frame-bend.dxf",
+   "material": "STEEL_SPCC",
+   "thickness_mm": 1.5
+  }
+ ],
+ "quantities": [
+  100
+ ],
+ "destination": "DE",
+ "freight": "ex_works",
+ "seller": "factory"
+}

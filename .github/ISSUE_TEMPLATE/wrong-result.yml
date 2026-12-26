@@ -1,0 +1,48 @@
+name: Wrong reading or wrong price
+description: The program reads a file wrongly, gives a wrong price or date, or misses a warning.
+title: "Wrong result: "
+labels: ["wrong-result"]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Leave out names, addresses, e-mail addresses and order numbers. Attach a drawing only if you may publish it. 中文也可以。
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: First line of `node ruan.mjs --help`. For a web page, the release it was downloaded from.
+      placeholder: 7.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: Used as
+      options:
+        - Command line
+        - MCP server
+        - Skill
+        - Web page
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Request
+      description: The request as JSON, or what was entered in the web page. GitHub accepts a STEP or DXF file only inside a ZIP.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: Result now
+      description: The line that is wrong is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: Right result
+      description: The correct value and how it is known, for example a measurement, a quotation or the drawing.
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+{
+ "parts": [
+  {
+   "file": "plate-2mm.step",
+   "material": "AL_5052"
+  }
+ ],
+ "quantities": [
+  50
+ ],
+ "destination": "US",
+ "freight": "courier",
+ "seller": "factory"
+}

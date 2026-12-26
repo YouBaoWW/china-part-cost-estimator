@@ -1,0 +1,15 @@
+{
+  "project": "project.json",
+  "start_date": "2027-01-04",
+  "needed_by": "2027-05-10",
+  "prototype_rounds": 1,
+  "already_done": "nothing",
+  "destination": "US_EAST",
+  "freight_mode": "air_freight",
+  "product": {
+    "sheet_metal": true,
+    "printed_3d": true,
+    "surface_finish": true,
+    "assembly": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "note": "Invented parts, not from real orders.",
+ "parts": [
+  {
+   "d": "sheet-metal part, flat blank 180 x 120 x 1.5 mm, 6 holes, 4 bends, AL_5052",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 180 x 120 x 1.5 mm, 6 holes, 4 bends, AL_5052",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 180 x 120 x 1.5 mm, 6 holes, 4 bends, AL_5052",
+   "q": 300
+  },
+  {
+   "d": "sheet-metal part, flat blank 240 x 90 x 2.0 mm, 4 holes, 2 bends, SPCC",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 240 x 90 x 2.0 mm, 4 holes, 2 bends, SPCC",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 240 x 90 x 2.0 mm, 4 holes, 2 bends, SPCC",
+   "q": 300
+  },
+  {
+   "d": "sheet-metal part, flat blank 150 x 75 x 1.0 mm, 8 holes, 0 bends, stainless steel 304",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 150 x 75 x 1.0 mm, 8 holes, 0 bends, stainless steel 304",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 150 x 75 x 1.0 mm, 8 holes, 0 bends, stainless steel 304",
+   "q": 300
+  },
+  {
+   "d": "sheet-metal part, flat blank 310 x 220 x 1.2 mm, 10 holes, 6 bends, SPCC, powder coat",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 310 x 220 x 1.2 mm, 10 holes, 6 bends, SPCC, powder coat",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 310 x 220 x 1.2 mm, 10 holes, 6 bends, SPCC, powder coat",
+   "q": 300
+  },
+  {
+   "d": "sheet-metal part, flat blank 95 x 60 x 3.0 mm, 2 holes, 1 bends, AL_5052, clear anodize",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 95 x 60 x 3.0 mm, 2 holes, 1 bends, AL_5052, clear anodize",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 95 x 60 x 3.0 mm, 2 holes, 1 bends, AL_5052, clear anodize",
+   "q": 300
+  },
+  {
+   "d": "sheet-metal part, flat blank 420 x 160 x 2.5 mm, 12 holes, 3 bends, zinc-plated steel",
+   "q": 1
+  },
+  {
+   "d": "sheet-metal part, flat blank 420 x 160 x 2.5 mm, 12 holes, 3 bends, zinc-plated steel",
+   "q": 40
+  },
+  {
+   "d": "sheet-metal part, flat blank 420 x 160 x 2.5 mm, 12 holes, 3 bends, zinc-plated steel",
+   "q": 300
+  }
+ ]
+}

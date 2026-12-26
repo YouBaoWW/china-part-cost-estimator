@@ -1,0 +1,15 @@
+{
+ "parts": [
+  {
+   "file": "window-on-layer-cut.dxf",
+   "material": "AL_5052",
+   "thickness_mm": 2,
+   "bends": 4
+  }
+ ],
+ "quantities": [
+  20
+ ],
+ "destination": "US",
+ "freight": "courier"
+}

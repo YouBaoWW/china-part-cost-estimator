@@ -1,0 +1,27 @@
+{
+  "name": "china-part-cost-estimator",
+  "version": "7.0.0",
+  "description": "Estimates what custom parts cost to make in China, from STEP and DXF files, and plans delivery dates.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sourcewithruan/china-part-cost-estimator.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "package": "node src/package.mjs",
+    "test": "node src/test/all.mjs",
+    "format": "prettier --write \"src/**/*.mjs\""
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7",
+    "prettier": "3.10.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

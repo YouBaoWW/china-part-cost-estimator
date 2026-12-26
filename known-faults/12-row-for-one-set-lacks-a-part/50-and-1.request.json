@@ -1,0 +1,27 @@
+{
+ "parts": [
+  {
+   "name": "plate",
+   "process": "sheet_metal",
+   "material": "AL_5052",
+   "length_mm": 150,
+   "width_mm": 90,
+   "thickness_mm": 2,
+   "holes": 4
+  },
+  {
+   "name": "post",
+   "process": "cnc_turning",
+   "material": "AL_6061",
+   "diameter_mm": 20,
+   "length_mm": 60
+  }
+ ],
+ "quantities": [
+  50,
+  1
+ ],
+ "destination": "US",
+ "freight": "ex_works",
+ "seller": "online_platform"
+}

@@ -1,0 +1,39 @@
+
+.cmap{grid-template-columns:minmax(0,1fr) 316px}
+.fix{table-layout:fixed}
+.cut,.cutc,.cutc>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cut{display:block}
+.qa button{display:block;width:100%}
+.qa .b{font-size:15.9px;line-height:1.4}
+#map{flex:1 1 0;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none;margin-top:8px}
+#map.more{cursor:grab}
+.wire{position:absolute;left:0;top:0;transform-origin:0 0}
+.ln{position:absolute;left:0;top:0;fill:none;stroke:var(--mid);stroke-width:1;overflow:visible}
+.nd{display:grid;grid-template-columns:18px minmax(0,1fr);text-align:left;font-size:14.4px;line-height:1.35;padding:4px 0;border-top:1px solid var(--line)}
+#map .nd{position:absolute;width:var(--w,196px);background:#fff}
+.nd .sg{font-weight:500}
+.nd .bd>span{display:block}
+.nd .tx{overflow-wrap:anywhere;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.nd .an{font-weight:500;margin-top:3px;overflow-wrap:anywhere}
+.nd .by{font-size:13px;color:var(--grey);margin-top:1px;overflow-wrap:anywhere}
+.nd.kr{border-top-color:var(--ink)}
+.nd.sel .tx{font-weight:500}
+.nd.off .tx{color:var(--grey);text-decoration:line-through}
+.nd:hover .tx,.nd.on .tx,.nd.on .sg{color:var(--blue)}
+.nd.on{border-top-color:var(--blue)}
+.hop{display:flex;gap:18px;align-items:center;font-size:15px}
+.hop select{flex:1;font-weight:500}
+.hop button[disabled],header button[disabled]{color:var(--mid);cursor:default}
+.ot .nd{width:100%}
+.ot .nd .tx{-webkit-line-clamp:2}
+.ar{padding:7px 0 0}
+.ar label{display:block;color:var(--grey);font-size:14px;line-height:1.3;margin-bottom:3px}
+.ar textarea{height:auto;padding:6px 8px;display:block;font-size:14.8px;line-height:1.4}
+.f .v .w{width:190px;text-align:right}
+.top3{display:flex;justify-content:space-between;gap:8px 26px;flex-wrap:wrap}
+#maptip{padding-top:6px}
+#print ul{list-style:none;padding-left:14pt;font-size:9.6pt}
+#print li{padding-top:3pt}
+#print .pq{border-top:1px solid var(--line);padding:6pt 0;font-size:10.5pt}
+@media (max-width:1180px){.cmap{grid-template-columns:minmax(0,1fr) 280px}.f .v .w{width:160px}}
+@media (max-width:900px){.cmap{grid-template-columns:minmax(0,1fr)}.nd{min-height:44px;padding:6px 0}.f .v .w{width:200px}}

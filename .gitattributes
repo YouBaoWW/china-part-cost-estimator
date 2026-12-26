@@ -1,0 +1,6 @@
+# Every file is kept byte for byte. Tests compare checksums, and nine test drawings have CRLF line ends.
+* -text
+# Made by "npm run package". GitHub folds these files in a pull request.
+/schema/** linguist-generated
+/skills/** linguist-generated
+/skills/*/scripts/ruan.mjs -diff

@@ -1,0 +1,672 @@
+{
+  "schema": "project/1",
+  "schema_version": "1.0",
+  "project": {
+    "id": "sensor-enclosure",
+    "title_en": "Sensor enclosure",
+    "title_zh": "传感器外壳",
+    "created": "2026-12-20",
+    "updated": "2026-12-21",
+    "report_currency": "USD",
+    "current_rev": 2,
+    "releases": [
+      {
+        "rev": 1,
+        "date": "2026-12-21",
+        "sha256": "c8a4347b8386669b35bf3ca802da81da4ef31b151e3d2f10604aa80114db07ff",
+        "released_by": "BUYER",
+        "src": "S2",
+        "lines": {
+          "L1": {
+            "field": "quantity_batch",
+            "part": null,
+            "v": 50,
+            "unit": "products",
+            "low": null,
+            "high": null
+          },
+          "L2": {
+            "field": "thickness",
+            "part": "P1",
+            "v": 1.5,
+            "unit": "mm",
+            "low": 1.4,
+            "high": 1.6
+          },
+          "L3": {
+            "field": "material",
+            "part": "P1",
+            "v": "5052-H32",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L4": {
+            "field": "finish",
+            "part": "P1",
+            "v": "Powder coat RAL 9005 matt",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L5": {
+            "field": "masked_area",
+            "part": "P1",
+            "v": "No coat within 12 mm diameter around the ground screw",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L6": {
+            "field": "critical_dimension",
+            "part": "P1",
+            "v": 40,
+            "unit": "mm",
+            "low": 39.9,
+            "high": 40.1,
+            "applies": "after_finish"
+          },
+          "L7": {
+            "field": "fit_test",
+            "part": null,
+            "v": "Fit test with a real sensor on every unit",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L8": {
+            "field": "trade_term",
+            "part": null,
+            "v": "DAP Rotterdam",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L9": {
+            "field": "lead_time",
+            "part": null,
+            "v": 15,
+            "unit": "working_days",
+            "low": null,
+            "high": null
+          },
+          "L10": {
+            "field": "purpose",
+            "part": null,
+            "v": "Housing for an outdoor air sensor",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L11": {
+            "field": "delivery_country",
+            "part": null,
+            "v": "Netherlands",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L12": {
+            "field": "scope",
+            "part": null,
+            "v": "Assembled and tested enclosures",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L13": {
+            "field": "screw_length",
+            "part": "P3",
+            "v": 8,
+            "unit": "mm",
+            "low": null,
+            "high": null
+          },
+          "L14": {
+            "field": "color",
+            "part": "P1",
+            "v": "RAL 9005 matt",
+            "unit": null,
+            "low": null,
+            "high": null
+          }
+        }
+      },
+      {
+        "rev": 2,
+        "date": "2026-12-21",
+        "sha256": "c8a4347b8386669b35bf3ca802da81da4ef31b151e3d2f10604aa80114db07ff",
+        "released_by": "BUYER",
+        "src": "S3",
+        "lines": {
+          "L1": {
+            "field": "quantity_batch",
+            "part": null,
+            "v": 50,
+            "unit": "products",
+            "low": null,
+            "high": null
+          },
+          "L2": {
+            "field": "thickness",
+            "part": "P1",
+            "v": 1.5,
+            "unit": "mm",
+            "low": 1.4,
+            "high": 1.6
+          },
+          "L3": {
+            "field": "material",
+            "part": "P1",
+            "v": "5052-H32",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L4": {
+            "field": "finish",
+            "part": "P1",
+            "v": "Powder coat RAL 9005 matt",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L5": {
+            "field": "masked_area",
+            "part": "P1",
+            "v": "No coat within 12 mm diameter around the ground screw",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L6": {
+            "field": "critical_dimension",
+            "part": "P1",
+            "v": 40,
+            "unit": "mm",
+            "low": 39.9,
+            "high": 40.1,
+            "applies": "after_finish"
+          },
+          "L7": {
+            "field": "fit_test",
+            "part": null,
+            "v": "Fit test with a real sensor on every unit",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L8": {
+            "field": "trade_term",
+            "part": null,
+            "v": "DAP Rotterdam",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L9": {
+            "field": "lead_time",
+            "part": null,
+            "v": 15,
+            "unit": "working_days",
+            "low": null,
+            "high": null
+          },
+          "L10": {
+            "field": "purpose",
+            "part": null,
+            "v": "Housing for an outdoor air sensor",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L11": {
+            "field": "delivery_country",
+            "part": null,
+            "v": "Netherlands",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L12": {
+            "field": "scope",
+            "part": null,
+            "v": "Assembled and tested enclosures",
+            "unit": null,
+            "low": null,
+            "high": null
+          },
+          "L13": {
+            "field": "screw_length",
+            "part": "P3",
+            "v": 8,
+            "unit": "mm",
+            "low": null,
+            "high": null
+          },
+          "L14": {
+            "field": "color",
+            "part": "P1",
+            "v": "RAL 9005 matt",
+            "unit": null,
+            "low": null,
+            "high": null
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "buyer_message",
+      "party": "BUYER",
+      "channel": "email",
+      "received": "2026-12-20",
+      "lang": "en",
+      "text": "Specification for the sensor enclosure. Housing for an outdoor air sensor. We need 50 enclosures. Sheet thickness 1.5 mm, 5052-H32 aluminum. Powder coat RAL 9005 matt. No coat within 12 mm diameter around the ground screw. Sensor hole spacing 40.00 mm, plus or minus 0.10 mm after coating. Fit test with a real sensor on every unit. DAP Rotterdam, Netherlands. Finished within 15 working days. The factory delivers assembled and tested enclosures. M4 screw, length 8 mm. Color matt black as stated."
+    },
+    {
+      "id": "S2",
+      "kind": "buyer_message",
+      "party": "BUYER",
+      "channel": "email",
+      "received": "2026-12-20",
+      "lang": "en",
+      "text": "I confirm this specification as revision 1."
+    },
+    {
+      "id": "S3",
+      "kind": "buyer_message",
+      "party": "BUYER",
+      "channel": "email",
+      "received": "2026-12-21",
+      "lang": "en",
+      "text": "I confirm this specification as revision 2."
+    }
+  ],
+  "parties": [
+    {
+      "id": "BUYER",
+      "role": "buyer",
+      "name": "Example buyer"
+    },
+    {
+      "id": "FACTORY",
+      "role": "supplier",
+      "name": "Example factory",
+      "legal_name_zh": "示例五金有限公司",
+      "makes": [
+        "P1"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "id": "F1",
+      "name": "enclosure.step",
+      "rev": "B",
+      "role": "geometry",
+      "part": "P1"
+    },
+    {
+      "id": "F2",
+      "name": "enclosure-drawing.pdf",
+      "rev": "B",
+      "role": "drawing",
+      "part": "P1"
+    }
+  ],
+  "parts": [
+    {
+      "id": "P1",
+      "name_en": "Housing",
+      "name_zh": "外壳",
+      "kind": "make",
+      "process": "sheet",
+      "per_set": 1,
+      "files": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "P2",
+      "name_en": "Sensor",
+      "name_zh": "传感器",
+      "kind": "buyer_supplied",
+      "per_set": 1
+    },
+    {
+      "id": "P3",
+      "name_en": "Cover screw",
+      "name_zh": "盖板螺丝",
+      "kind": "buy",
+      "process": "fastener",
+      "per_set": 4
+    }
+  ],
+  "lines": [
+    {
+      "id": "L1",
+      "field": "quantity_batch",
+      "value": {
+        "v": 50,
+        "unit": "products",
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "We need 50 enclosures",
+        "by": "BUYER",
+        "date": "2026-12-20"
+      },
+      "critical": true,
+      "check": {
+        "type": "attribute",
+        "method": "count"
+      }
+    },
+    {
+      "id": "L2",
+      "part": "P1",
+      "field": "thickness",
+      "value": {
+        "v": 1.5,
+        "unit": "mm",
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Sheet thickness 1.5 mm",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "low": 1.4,
+        "high": 1.6
+      },
+      "critical": true,
+      "check": {
+        "type": "variable",
+        "method": "micrometer",
+        "tool": "micrometer",
+        "uncertainty_k2": 0.01
+      }
+    },
+    {
+      "id": "L3",
+      "part": "P1",
+      "field": "material",
+      "value": {
+        "v": "5052-H32",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "5052-H32 aluminum",
+        "by": "BUYER",
+        "date": "2026-12-20"
+      },
+      "critical": true,
+      "check": {
+        "type": "attribute",
+        "method": "mill certificate"
+      }
+    },
+    {
+      "id": "L4",
+      "part": "P1",
+      "field": "finish",
+      "value": {
+        "v": "Powder coat RAL 9005 matt",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Powder coat RAL 9005 matt",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "喷粉 RAL 9005 哑光"
+      },
+      "check": {
+        "type": "attribute",
+        "method": "color card"
+      }
+    },
+    {
+      "id": "L5",
+      "part": "P1",
+      "field": "masked_area",
+      "value": {
+        "v": "No coat within 12 mm diameter around the ground screw",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "No coat within 12 mm diameter around the ground screw",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "接地螺丝周围直径 12 mm 内不喷粉"
+      },
+      "critical": true,
+      "check": {
+        "type": "attribute",
+        "method": "ruler and continuity test"
+      }
+    },
+    {
+      "id": "L6",
+      "part": "P1",
+      "field": "critical_dimension",
+      "label_en": "Sensor hole spacing",
+      "label_zh": "传感器孔距",
+      "value": {
+        "v": 40,
+        "unit": "mm",
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Sensor hole spacing 40.00 mm, plus or minus 0.10 mm after coating",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "low": 39.9,
+        "high": 40.1
+      },
+      "critical": true,
+      "applies": "after_finish",
+      "check": {
+        "type": "variable",
+        "method": "caliper",
+        "tool": "caliper",
+        "uncertainty_k2": 0.03
+      }
+    },
+    {
+      "id": "L7",
+      "field": "fit_test",
+      "value": {
+        "v": "Fit test with a real sensor on every unit",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Fit test with a real sensor on every unit",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "每套都用真实传感器试装"
+      },
+      "critical": true,
+      "check": {
+        "type": "attribute",
+        "method": "fit test",
+        "count": "all"
+      }
+    },
+    {
+      "id": "L8",
+      "field": "trade_term",
+      "value": {
+        "v": "DAP Rotterdam",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "DAP Rotterdam",
+        "by": "BUYER",
+        "date": "2026-12-20"
+      }
+    },
+    {
+      "id": "L9",
+      "field": "lead_time",
+      "value": {
+        "v": 15,
+        "unit": "working_days",
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Finished within 15 working days",
+        "by": "BUYER",
+        "date": "2026-12-20"
+      }
+    },
+    {
+      "id": "L10",
+      "field": "purpose",
+      "value": {
+        "v": "Housing for an outdoor air sensor",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Housing for an outdoor air sensor",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "室外空气传感器的外壳"
+      }
+    },
+    {
+      "id": "L11",
+      "field": "delivery_country",
+      "value": {
+        "v": "Netherlands",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Netherlands",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "荷兰"
+      }
+    },
+    {
+      "id": "L12",
+      "field": "scope",
+      "value": {
+        "v": "Assembled and tested enclosures",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "assembled and tested enclosures",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "装好并测试过的外壳"
+      }
+    },
+    {
+      "id": "L13",
+      "part": "P3",
+      "field": "screw_length",
+      "value": {
+        "v": 8,
+        "unit": "mm",
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "M4 screw, length 8 mm",
+        "by": "BUYER",
+        "date": "2026-12-20"
+      },
+      "depends_on": [
+        "L2"
+      ],
+      "fit": {
+        "kind": "screw",
+        "screw": "L13",
+        "stack": [
+          "L2"
+        ],
+        "engagement_min": 4
+      }
+    },
+    {
+      "id": "L14",
+      "part": "P1",
+      "field": "color",
+      "value": {
+        "v": "RAL 9005 matt",
+        "unit": null,
+        "status": "settled",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "RAL 9005 matt",
+        "by": "BUYER",
+        "date": "2026-12-20",
+        "v_zh": "RAL 9005 哑光"
+      },
+      "check": {
+        "type": "attribute",
+        "method": "color card"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "question": "Which parts of the housing stay free of coat?",
+      "answer": "Masked around the ground screw",
+      "status": "settled",
+      "line_ids": [
+        "L5"
+      ]
+    }
+  ],
+  "requests": [],
+  "replies": [],
+  "quotes": [],
+  "inspections": [],
+  "changes": [],
+  "schedule": {
+    "start_date": "2027-01-04",
+    "tasks": []
+  },
+  "handovers": [],
+  "events": []
+}

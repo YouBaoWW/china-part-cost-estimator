@@ -1,0 +1,252 @@
+{
+ "schema": "schedule-result/1",
+ "status": "ok",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "assumptions": [
+  {
+   "pointer": "/pieces_per_product",
+   "value": 1
+  },
+  {
+   "pointer": "/product",
+   "value": "none or false",
+   "fields": [
+    "cnc_parts",
+    "molded_parts",
+    "vacuum_cast_parts",
+    "silicone_parts",
+    "cables",
+    "soft_case",
+    "cosmetic_finish",
+    "circuit_board",
+    "electronics_not_in_stock",
+    "radio",
+    "battery",
+    "approval_tests",
+    "running_test",
+    "packaging",
+    "inspection"
+   ],
+   "why": {
+    "en": "Not stated, so counted as not part of the product.",
+    "zh": "没写，按没有算。"
+   }
+  }
+ ],
+ "warnings": [
+  {
+   "code": "SITE_NOT_TRIED",
+   "detail": {
+    "en": "An instant-quote site was not tried as a way out: it makes single parts from a file, and this product has steps that need a factory.",
+    "zh": "没有试“改在报价网站下单”：网站只照图做单个零件，这个产品有几步要工厂来做。"
+   }
+  }
+ ],
+ "not_included": [
+  "contract, 5 to 15 working days",
+  "freight booking",
+  "export papers that the carrier does not do"
+ ],
+ "questions": [
+  {
+   "to": "buyer",
+   "en": "How many days for: Test and drawing changes?",
+   "zh": "“测试和改图”要几天？",
+   "why": {
+    "en": "10 days are counted. That number is a guess.",
+    "zh": "现在按 10 天算，这个数是猜的。"
+   },
+   "duration_id": "test"
+  },
+  {
+   "to": "factory",
+   "en": "How many days for: Factory review of the design?",
+   "zh": "“工厂审图”要几天？",
+   "why": {
+    "en": "3 days are counted. That number is partly a guess.",
+    "zh": "现在按 3 天算，这个数有一部分是猜的。"
+   },
+   "duration_id": "dfm"
+  }
+ ],
+ "next_step": {
+  "en": "Move needed_by, or start earlier. No combination of up to three changes meets the date with reserve.",
+  "zh": "请推迟需要日期或提前开始。最多三项一起改，也没有能带余量赶上的办法。"
+ },
+ "answer": {
+  "feasible": false,
+  "needed_by": "2027-05-10",
+  "start_date": "2027-01-04",
+  "typical": {
+   "arrival": "2027-06-14",
+   "calendar_days": 161,
+   "days_late": 35,
+   "latest_start": "2026-11-24"
+  },
+  "with_margin": {
+   "arrival": "2027-08-30",
+   "calendar_days": 238,
+   "days_late": 112,
+   "latest_start": "2026-09-29"
+  },
+  "reserve_days": 77
+ },
+ "critical_path": [
+  "files",
+  "quotes",
+  "dfm",
+  "payP1",
+  "build1",
+  "sample1",
+  "test1",
+  "payB",
+  "make",
+  "finishB",
+  "assy",
+  "payF",
+  "freight"
+ ],
+ "options_that_meet_date_with_margin": [],
+ "closest_option": {
+  "changes": {
+   "already_done": "supplier_chosen",
+   "freight_mode": "courier"
+  },
+  "text": {
+   "en": "drawings and supplier ready on the start date; the batch goes by courier",
+   "zh": "开始那天图纸和供应商都已定好；批量改走快递"
+  },
+  "arrival_typical": "2027-04-12",
+  "arrival_with_margin": "2027-06-26",
+  "risks": [
+   {
+    "en": "Only if drawings and quotes are ready.",
+    "zh": "前提是图纸和报价都齐了。"
+   },
+   {
+    "en": "Highest price for heavy goods.",
+    "zh": "重货最贵。"
+   }
+  ]
+ },
+ "combinations_tried": 5,
+ "what_if": [
+  {
+   "id": "cosmetic_finish",
+   "days_later": 193,
+   "arrival_typical": "2027-12-24"
+  },
+  {
+   "id": "one_more_prototype_round",
+   "days_later": 41,
+   "arrival_typical": "2027-07-25"
+  },
+  {
+   "id": "customs_documents",
+   "days_later": 2,
+   "arrival_typical": "2027-06-16"
+  }
+ ],
+ "steps": [
+  {
+   "id": "files",
+   "end": "2027-01-15",
+   "end_margin": "2027-01-19"
+  },
+  {
+   "id": "quotes",
+   "end": "2027-03-19",
+   "end_margin": "2027-04-12"
+  },
+  {
+   "id": "dfm",
+   "end": "2027-03-24",
+   "end_margin": "2027-04-19"
+  },
+  {
+   "id": "payP1",
+   "end": "2027-03-29",
+   "end_margin": "2027-04-22"
+  },
+  {
+   "id": "build1",
+   "end": "2027-04-15",
+   "end_margin": "2027-05-14"
+  },
+  {
+   "id": "sample1",
+   "end": "2027-04-19",
+   "end_margin": "2027-05-19"
+  },
+  {
+   "id": "test1",
+   "end": "2027-05-03",
+   "end_margin": "2027-07-02"
+  },
+  {
+   "id": "payB",
+   "end": "2027-05-08",
+   "end_margin": "2027-07-07"
+  },
+  {
+   "id": "make",
+   "end": "2027-05-14",
+   "end_margin": "2027-07-22"
+  },
+  {
+   "id": "finishB",
+   "end": "2027-05-25",
+   "end_margin": "2027-08-03"
+  },
+  {
+   "id": "printB",
+   "end": "2027-05-14",
+   "end_margin": "2027-07-15",
+   "float": 9
+  },
+  {
+   "id": "assy",
+   "end": "2027-06-01",
+   "end_margin": "2027-08-13"
+  },
+  {
+   "id": "payF",
+   "end": "2027-06-04",
+   "end_margin": "2027-08-18"
+  },
+  {
+   "id": "freight",
+   "end": "2027-06-14",
+   "end_margin": "2027-08-30"
+  }
+ ],
+ "evidence": {
+  "durations_used": 13,
+  "sourced": 7,
+  "user": 0,
+  "partly_guess": 3,
+  "guess": 3
+ },
+ "corrections": [],
+ "names_zh": {
+  "Base": "底座",
+  "Shade": "灯罩",
+  "Light source and power": "光源和供电",
+  "Desk lamp": "台灯"
+ },
+ "inputs_used": {
+  "note": "as sent, plus the assumptions"
+ },
+ "omitted": {
+  "record_changes": "left out",
+  "from_project": 1,
+  "accuracy": "left out",
+  "closures": 5,
+  "human_decisions": 2,
+  "deadlines": 1,
+  "questions": 2,
+  "what_if": 1
+ },
+ "omitted_note": "Call again with \"detail\": \"detailed\" for the rest."
+}

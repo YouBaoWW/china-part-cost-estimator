@@ -1,0 +1,13 @@
+{
+ "parts": [
+  {
+   "file": "comb.step",
+   "material": "SS_304"
+  }
+ ],
+ "quantities": [
+  20
+ ],
+ "destination": "DE",
+ "freight": "ex_works"
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "project/1",
+  "schema_version": "1.0",
+  "project": {
+    "id": "desk-lamp",
+    "title_en": "Desk lamp",
+    "title_zh": "台灯",
+    "current_rev": 0,
+    "releases": []
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "buyer_message",
+      "party": "BUYER",
+      "received": "2026-12-22",
+      "lang": "en",
+      "text": "I want to make about 30 desk lamps. Aluminum base, 3D printed shade, warm light, USB-C power. I need them before a design fair in May. Budget around $100 each."
+    }
+  ],
+  "parties": [
+    {
+      "id": "BUYER",
+      "role": "buyer",
+      "name": "Example buyer"
+    }
+  ],
+  "parts": [
+    {
+      "id": "P1",
+      "name_en": "Base",
+      "name_zh": "底座",
+      "kind": "make",
+      "process": null,
+      "per_set": 1
+    },
+    {
+      "id": "P2",
+      "name_en": "Shade",
+      "name_zh": "灯罩",
+      "kind": "make",
+      "process": "print",
+      "per_set": 1
+    },
+    {
+      "id": "P3",
+      "name_en": "Light source and power",
+      "name_zh": "光源和供电",
+      "kind": "buy",
+      "process": "other",
+      "per_set": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "L1",
+      "field": "quantity_batch",
+      "value": {
+        "v": 30,
+        "unit": "products",
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "about 30 desk lamps",
+        "by": "BUYER",
+        "note": "approximate"
+      }
+    },
+    {
+      "id": "L2",
+      "part": "P1",
+      "field": "material",
+      "value": {
+        "v": "Aluminum",
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Aluminum base",
+        "by": "BUYER",
+        "v_zh": "铝"
+      }
+    },
+    {
+      "id": "L3",
+      "part": "P2",
+      "field": "process",
+      "value": {
+        "v": "3D printing",
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "3D printed shade",
+        "by": "BUYER",
+        "v_zh": "3D 打印"
+      }
+    },
+    {
+      "id": "L4",
+      "part": "P3",
+      "field": "light",
+      "value": {
+        "v": "warm",
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "warm light",
+        "by": "BUYER",
+        "v_zh": "暖光"
+      }
+    },
+    {
+      "id": "L5",
+      "part": "P3",
+      "field": "connector_type",
+      "value": {
+        "v": "USB-C",
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "USB-C power",
+        "by": "BUYER"
+      }
+    },
+    {
+      "id": "L6",
+      "field": "budget",
+      "value": {
+        "v": 100,
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "Budget around $100 each",
+        "by": "BUYER",
+        "private": true
+      }
+    },
+    {
+      "id": "L7",
+      "field": "needed_by",
+      "value": {
+        "v": null,
+        "status": "open",
+        "note": "before a design fair in May, day not known"
+      }
+    },
+    {
+      "id": "L8",
+      "field": "purpose",
+      "value": {
+        "v": "Desk lamp",
+        "unit": null,
+        "status": "said",
+        "basis": "stated",
+        "src": [
+          "S1"
+        ],
+        "quote": "desk lamps",
+        "by": "BUYER",
+        "v_zh": "台灯"
+      }
+    },
+    {
+      "id": "L9",
+      "part": "P1",
+      "field": "material",
+      "label_en": "Grade",
+      "label_zh": "牌号",
+      "value": {
+        "v": null,
+        "status": "open"
+      }
+    },
+    {
+      "id": "L10",
+      "field": "delivery_country",
+      "value": {
+        "v": null,
+        "status": "open"
+      }
+    }
+  ]
+}

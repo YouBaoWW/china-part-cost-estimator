@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Forms for a request for quotation
+    url: https://github.com/sourcewithruan/china-factory-rfq-kit
+    about: Spec sheet, quote comparison and inspection list in English and Chinese. For questions about ordering, not about this program.

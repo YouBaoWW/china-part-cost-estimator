@@ -1,0 +1,256 @@
+{
+ "schema": "schedule-result/1",
+ "status": "ok",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "assumptions": [
+  {
+   "pointer": "/product",
+   "value": "none or false",
+   "fields": [
+    "cnc_parts",
+    "printed_3d",
+    "molded_parts",
+    "vacuum_cast_parts",
+    "silicone_parts",
+    "cables",
+    "soft_case",
+    "cosmetic_finish",
+    "circuit_board",
+    "electronics_not_in_stock",
+    "radio",
+    "battery",
+    "approval_tests",
+    "running_test",
+    "packaging",
+    "inspection"
+   ],
+   "why": {
+    "en": "Not stated, so counted as not part of the product.",
+    "zh": "没写，按没有算。"
+   }
+  }
+ ],
+ "warnings": [],
+ "not_included": [
+  "contract, 5 to 15 working days",
+  "freight booking",
+  "export papers that the carrier does not do"
+ ],
+ "questions": [
+  {
+   "to": "buyer",
+   "en": "How many days for: Test and drawing changes?",
+   "zh": "“测试和改图”要几天？",
+   "why": {
+    "en": "10 days are counted. That number is a guess.",
+    "zh": "现在按 10 天算，这个数是猜的。"
+   },
+   "duration_id": "test"
+  },
+  {
+   "to": "factory",
+   "en": "How many days for: Factory review of the design?",
+   "zh": "“工厂审图”要几天？",
+   "why": {
+    "en": "3 days are counted. That number is partly a guess.",
+    "zh": "现在按 3 天算，这个数有一部分是猜的。"
+   },
+   "duration_id": "dfm"
+  },
+  {
+   "to": "buyer",
+   "en": "How many days for: Drawings and part list?",
+   "zh": "“图纸和物料清单”要几天？",
+   "why": {
+    "en": "10 days are counted. That number is a guess.",
+    "zh": "现在按 10 天算，这个数是猜的。"
+   },
+   "duration_id": "files"
+  }
+ ],
+ "next_step": {
+  "en": "Decide if this is possible: drawings and supplier ready on the start date. Then call again with it.",
+  "zh": "先看这样行不行：开始那天图纸和供应商都已定好。行的话按它再算一次。"
+ },
+ "answer": {
+  "feasible": "only_without_margin",
+  "needed_by": "2027-06-30",
+  "start_date": "2027-01-04",
+  "typical": {
+   "arrival": "2027-06-08",
+   "calendar_days": 155,
+   "days_late": 0,
+   "latest_start": "2027-02-02"
+  },
+  "with_margin": {
+   "arrival": "2027-08-19",
+   "calendar_days": 227,
+   "days_late": 50,
+   "latest_start": "2026-10-21"
+  },
+  "reserve_days": 72
+ },
+ "critical_path": [
+  "files",
+  "quotes",
+  "dfm",
+  "payP1",
+  "build1",
+  "sample1",
+  "test1",
+  "payB",
+  "make",
+  "finishB",
+  "assy",
+  "payF",
+  "freight"
+ ],
+ "options_that_meet_date_with_margin": [
+  {
+   "changes": {
+    "already_done": "supplier_chosen"
+   },
+   "arrival_typical": "2027-04-12",
+   "arrival_with_margin": "2027-06-26",
+   "risks": [
+    "Only if drawings and quotes are ready."
+   ]
+  }
+ ],
+ "closest_option": null,
+ "combinations_tried": 4,
+ "what_if": [
+  {
+   "id": "cosmetic_finish",
+   "days_later": 192,
+   "arrival_typical": "2027-12-17"
+  },
+  {
+   "id": "one_more_prototype_round",
+   "days_later": 40,
+   "arrival_typical": "2027-07-18"
+  },
+  {
+   "id": "customs_documents",
+   "days_later": 2,
+   "arrival_typical": "2027-06-10"
+  },
+  {
+   "id": "customs_full_examination",
+   "days_later": 14,
+   "arrival_typical": "2027-06-22"
+  }
+ ],
+ "steps": [
+  {
+   "id": "files",
+   "end": "2027-01-15",
+   "end_margin": "2027-01-18"
+  },
+  {
+   "id": "quotes",
+   "end": "2027-03-19",
+   "end_margin": "2027-04-08"
+  },
+  {
+   "id": "dfm",
+   "end": "2027-03-24",
+   "end_margin": "2027-04-15"
+  },
+  {
+   "id": "payP1",
+   "end": "2027-03-29",
+   "end_margin": "2027-04-20"
+  },
+  {
+   "id": "build1",
+   "end": "2027-04-15",
+   "end_margin": "2027-05-13"
+  },
+  {
+   "id": "sample1",
+   "end": "2027-04-19",
+   "end_margin": "2027-05-17"
+  },
+  {
+   "id": "test1",
+   "end": "2027-05-04",
+   "end_margin": "2027-06-28"
+  },
+  {
+   "id": "payB",
+   "end": "2027-05-08",
+   "end_margin": "2027-07-01"
+  },
+  {
+   "id": "make",
+   "end": "2027-05-14",
+   "end_margin": "2027-07-15"
+  },
+  {
+   "id": "finishB",
+   "end": "2027-05-25",
+   "end_margin": "2027-07-26"
+  },
+  {
+   "id": "assy",
+   "end": "2027-06-01",
+   "end_margin": "2027-08-04"
+  },
+  {
+   "id": "payF",
+   "end": "2027-06-04",
+   "end_margin": "2027-08-09"
+  },
+  {
+   "id": "freight",
+   "end": "2027-06-08",
+   "end_margin": "2027-08-19"
+  }
+ ],
+ "closures": [
+  {
+   "reason": "Factories closed for New Year 2027",
+   "from": "2027-01-30",
+   "to": "2027-02-14"
+  },
+  {
+   "reason": "Spring Festival",
+   "from": "2027-02-05",
+   "to": "2027-02-13"
+  },
+  {
+   "reason": "Qingming",
+   "from": "2027-04-03",
+   "to": "2027-04-05"
+  }
+ ],
+ "evidence": {
+  "durations_used": 11,
+  "sourced": 5,
+  "user": 0,
+  "partly_guess": 3,
+  "guess": 3
+ },
+ "corrections": [],
+ "names_zh": {
+  "Housing": "外壳",
+  "Sensor": "传感器",
+  "Cover screw": "盖板螺丝",
+  "Sensor enclosure": "传感器外壳"
+ },
+ "inputs_used": {
+  "note": "as sent, plus the assumptions"
+ },
+ "omitted": {
+  "record_changes": "left out",
+  "from_project": 4,
+  "accuracy": "left out",
+  "closures": 2,
+  "human_decisions": 2,
+  "deadlines": 1,
+  "questions": 1
+ },
+ "omitted_note": "Call again with \"detail\": \"detailed\" for the rest."
+}

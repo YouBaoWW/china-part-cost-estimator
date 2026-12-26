@@ -1,0 +1,13 @@
+{
+ "start_date": "2027-01-04",
+ "quantity": 25,
+ "prototype_rounds": 1,
+ "already_done": "drawings",
+ "product": {
+  "sheet_metal": true,
+  "surface_finish": true
+ },
+ "destination": "US_EAST",
+ "freight_mode": "courier",
+ "order_style": "instant_quote_site"
+}

@@ -1,0 +1,240 @@
+# China part cost estimator
+
+Estimates what custom parts cost to make in China, from STEP and DXF files or from dimensions, and plans delivery dates for small batches. It runs on your own computer: as a command line program, as an MCP server for AI assistants, as a skill, and as three offline web pages.
+
+The results are estimates from published prices. They are not quotations.
+
+## Status
+
+| Item | State of version 7.0.0 |
+|---|---|
+| Version | 7.0.0, pre-release |
+| Outside users | None known |
+| Factory quotations for our own drawings | None compared with an estimate yet |
+| Known faults | 24 with an issue, and smaller ones in a list, see [Known faults](#known-faults) |
+| Tested on | Windows 11, Node.js 24 (the command line and the MCP server also with 22), Microsoft Edge |
+
+## Functions
+
+| Function | Input | Result |
+|---|---|---|
+| `read_part_file` | STEP or DXF file | Parts, process, thickness, bends, holes, flat size, volume |
+| `estimate_cost` | Part files or dimensions, material, finish, quantity, destination, freight | Price per product from an online platform and from a factory, each with a range; freight, import duty, first-order costs; the weakest numbers and whom to ask |
+| `plan_schedule` | Date needed, processes, prototype rounds, destination, freight | Date of every step, arrival with and without reserve, changes that win back days |
+| `list_assumptions` | `cost` or `schedule`, a group or single ids | Every stored rate and duration with its range and evidence; with `"detail": "detailed"` also source and date |
+
+Processes: sheet metal, CNC milling and turning, 3D printing, vacuum casting, injection molding with an aluminum tool, laser-cut plastic and wood. Quantity: 1 to 1,000 products. About half of the published prices behind the rates are for 10 to 100 pieces, most of the others for less.
+
+Not read: PDF drawings, and tolerances, threads and notes in a STEP file.
+
+Units: STEP and DXF files in millimeters or inches are read. For a DXF file without a unit, the program chooses one from the size and says so in a warning. Dimensions in a request are in millimeters; another unit is refused, and the error gives the converted number. The cost page takes both. A project record is an exception, see [Known faults](#known-faults).
+
+The plan of `plan_schedule` counts an order with a factory, including the search for a supplier. For an order on an online platform, state `"order_style": "instant_quote_site"`. In the example of [issue 24](known-faults/24-schedule-does-not-name-the-way-of-ordering/) this changes the time from 134 to 69 days.
+
+## Files
+
+Download from the [release page of 7.0.0](https://github.com/sourcewithruan/china-part-cost-estimator/releases/tag/v7.0.0). The repository holds the source and the unpacked skills. The other built files are only on the release page.
+
+| File | Content |
+|---|---|
+| `china-part-cost-estimator.zip` | `ruan.mjs` (command line), `ruan-mcp.mjs` (MCP server), the three web pages, the examples, license texts |
+| `estimate-part-cost-china.zip` | Skill for costs, with the program |
+| `plan-china-delivery-dates.zip` | Skill for delivery dates, with the program |
+| `check-china-factory-order.zip` | Skill without a program: a checklist for request, quotation, payment, inspection, shipping and customs |
+
+The programs need [Node.js](https://nodejs.org/) 22 or newer. The web pages need only a browser.
+
+A clone of the repository holds the command line program too. It runs without a build:
+
+```
+node skills/estimate-part-cost-china/scripts/ruan.mjs estimate_cost examples/enclosure/01-estimate_cost.request.json --format md
+```
+
+`npm ci` and `npm run build` make `ruan.mjs`, `ruan-mcp.mjs` and the web pages at the top of the clone. The programs in `skills/` are minified. `npm run package` makes them again from the source, byte for byte, and the test workflow checks this. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Worked example
+
+Part: [`examples/enclosure/enclosure.step`](examples/enclosure/enclosure.step), a bent sheet metal cover. Material: aluminum 5052. Finish: powder coat. Quantity: 50. Destination: United States, by courier.
+
+Request, stored as `request.json` in the unpacked folder of `china-part-cost-estimator.zip`:
+
+```json
+{
+  "parts": [
+    { "file": "examples/enclosure/enclosure.step", "material": "AL_5052", "finish": "powder_coat" }
+  ],
+  "quantities": [50],
+  "destination": "US",
+  "freight": "courier"
+}
+```
+
+Command:
+
+```
+node ruan.mjs estimate_cost request.json --format md
+```
+
+Output of version 7.0.0, shortened where marked:
+
+```text
+**Online platform $17.70 per product (range $11.68 to $26.08, whole order $885); factory $21.50 per product (range $14.63 to $32.40, whole order $1,075).** 50 products, delivered to the United States by courier. An estimate from published prices, not a quotation.
+
+**What was priced**
+
+- enclosure: Sheet metal, Aluminum 5052, 1.5 mm, flat size 204.7 × 154.7 mm, 4 bends, 4 holes, powder coat. $4.62 each at the factory
+- Packing at the factory: $0.32 per product
+
+[...]
+
+With the factory, of the $21.50 per product: factory $4.94, freight $12.32, import duty $3.83 (rate 77.5%), customs clearance $0.41. If every rate is unfavorable: $78.79 per product.
+
+[...]
+
+**Weakest numbers**
+
+- Spread of published prices, sheet metal, factory: published prices of other parts lie above and below this method. From this alone, a real quotation can lie between $17.99 and $27.64 per product. Ask one factory for a quotation of this order.
+```
+
+How to read it:
+
+- **Read from the file:** thickness, bends, holes and flat size.
+- **Freight:** $12.32 of each price. This is the DHL list price for 8 kg with the fuel surcharge, without a discount. The price of a forwarder for the whole order replaces it: `"freight": { "mode": "courier", "quoted_usd": 300, "quote_includes": "freight_only" }`.
+- **Range:** the one in the first line is the range to plan with. "If every rate is unfavorable" adds up the worst value of every rate at once. The ranges under "Weakest numbers" show the effect of one number alone.
+
+Three invented projects with every request and result are in [`examples/`](examples/).
+
+## Use
+
+### Command line
+
+```
+node ruan.mjs --help
+node ruan.mjs estimate_cost --help
+node ruan.mjs estimate_cost request.json --format md
+```
+
+Requests for the other functions, each stored as a file:
+
+```json
+{ "file": "examples/enclosure/enclosure.step" }
+```
+
+```json
+{
+  "start_date": "2027-03-01",
+  "needed_by": "2027-09-01",
+  "quantity": 50,
+  "product": { "sheet_metal": true, "surface_finish": true },
+  "destination": "US_EAST",
+  "freight_mode": "courier",
+  "order_style": "factory"
+}
+```
+
+```json
+{ "tool": "cost", "ids": ["dUSalum"], "detail": "detailed" }
+```
+
+```
+node ruan.mjs read_part_file part.json --format md
+node ruan.mjs plan_schedule plan.json --format md
+node ruan.mjs list_assumptions rate.json
+```
+
+The destination of a plan names a coast or region, for example `US_EAST` or `US_WEST`, in place of `US`. The result of `list_assumptions` is best read as JSON: it holds the links and reading dates, here of the US duty on aluminum parts. With `--format md` they are missing. The cost page shows them under "Rates and sources".
+
+Without `--format md` the result is JSON for programs. File paths inside a request count from the folder of the request file. JSON Schemas are in [`schema/`](schema/).
+
+### MCP server
+
+`ruan-mcp.mjs` is a local server over standard input and output. It reads the files that a request names, writes nothing and uses no network. Entry for a client that reads the `mcpServers` format, with the full path of the file on your computer:
+
+```json
+{
+  "mcpServers": {
+    "china-part-cost-estimator": {
+      "command": "node",
+      "args": ["/full/path/to/ruan-mcp.mjs"]
+    }
+  }
+}
+```
+
+### Skill
+
+Unpack a skill ZIP into the skill folder of the assistant and keep the folder name. From a clone, copy a folder of [`skills/`](skills/).
+
+| Program | Folder in a project | Folder for all projects |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex and others that follow the Agent Skills format | `.agents/skills/` | `~/.agents/skills/` |
+
+### Web pages
+
+Open the file in a browser. Nothing is installed, and the pages block every network connection, so a part file does not leave the computer. Languages: English and Chinese.
+
+| File | Purpose |
+|---|---|
+| `part-cost-estimate.html` | Part files or dimensions to price, for sheet metal, milling, turning and 3D printing, with a request for quotation without prices |
+| `delivery-date-planner.html` | Date needed to start dates, with a message for the supplier and calendar export |
+| `decision-map.html` | Open and settled questions of a specification, with who said what and when |
+
+![Step 4 of the cost page with the worked example: cost lines, price of one product and largest uncertainties](docs/cost-page.png)
+
+The page with the enclosure of the worked example, an invented part.
+
+## Accuracy
+
+**Prices that the authors of the program had not seen:** 44 real prices (public quotations, payment records and price examples of shops) were kept apart and used only for testing. Typical error: 1.36 times, which means that half of the estimates are off by a factor of 1.36 or less. 41 of the 44 lie inside the stated range. By kind: 28 sheet metal prices with 1.36, 8 milling prices of platforms with 1.25, 5 milling prices of factories with 1.77, 3 printing prices with 1.06. The same prices have tested several versions, and the result was known after each. They show that a version is not worse; they are not new evidence. These parts and their sources are not published, so that they can test later versions too.
+
+**Prices left out when the rates were fitted:** 132 published prices from 24 websites are in [`src/cost-calibration.mjs`](src/cost-calibration.mjs). 24 of them did not set a rate. All 24 lie inside the range.
+
+| Process and seller | Prices not used for the rates | Typical error, times |
+|---|---|---|
+| Sheet metal, factory | 11 | 1.10 |
+| Sheet metal, online platform | 3 | 1.05 |
+| 3D printing, online platform | 4 | 1.10 |
+| Milling, factory | 3 | 1.89 |
+| Milling, online platform | 2 | 1.65 |
+| Vacuum casting, factory | 1 | 2.73 |
+
+Limits:
+
+- No quotation by a factory for one of our own drawings has been compared.
+- The table is too favorable. The 14 sheet metal prices come from the same websites as the prices that set the rates, and they had been seen when the method was chosen.
+- The ranges are wide. Without freight, the high end is about 4 to 5 times the low end for sheet metal, about 10 times for milling, about 15 times for 3D printing by a factory and up to 24 times for laser-cut plastic.
+- Milling, turning, vacuum casting, injection molding, laser-cut plastic and 3D printing by a factory are a reference only: the typical error against published prices is 1.5 times or more, or no price was left to test it. The first lines of the result say "only a reference, no better than the estimate of an AI model".
+- Of 286 stored numbers for costs, 145 come from a public page, 12 were calculated here from the spread of the published prices, 58 are partly a guess, 40 are a guess and 31 are fixed values, among them 27 densities without a source. `list_assumptions` counts the 145 and the 12 together as sourced. Of 84 numbers for dates, 52 come from a public page, 18 are partly a guess and 14 are a guess.
+- No order made with a plan of `plan_schedule` has been followed to its arrival.
+- In our test, AI models with the checklist `check-china-factory-order` did not give better answers than without it. The test was small: two answers for each task and model.
+
+## Known faults
+
+24 faults have an issue with the label [`known-fault`](https://github.com/sourcewithruan/china-part-cost-estimator/issues?q=label%3Aknown-fault). 20 of them are planned for the next version, 7.1.0. The files to repeat them are in [`known-faults/`](known-faults/). The same folder lists other known faults that have no issue. Examples that give a wrong price:
+
+- Dimensions in inches or centimeters in a project record are taken as millimeters. Write millimeters.
+- An open outline on a layer named `FRAME` or `BORDER` is not reported when the part fills half or less of its bounding box. The shape inside is priced in its place. Check the flat size in the result and state `dxf_layers`.
+- A milled part of aluminum 6061 with thin walls is priced as sheet metal. State `process` for such a part.
+- Straight bend lines on a DXF layer whose name contains `window`, `slot` or the Chinese word for window (窗口) are not counted as bends. State `bends`.
+- Arrows, angle arcs and window lines on a bend layer are counted as bends. Compare the number of bends in the result with the drawing.
+- Countersinks as deep as the sheet is thick are priced as plain holes. State `countersinks`.
+
+## Reports
+
+- [Wrong reading or wrong price](https://github.com/sourcewithruan/china-part-cost-estimator/issues/new?template=wrong-result.yml)
+- [Real quotation to compare](https://github.com/sourcewithruan/china-part-cost-estimator/issues/new?template=real-quotation.yml): the most useful report. Quotations by factories are what the accuracy test lacks.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) says what to leave out of a public report.
+
+## Maintainer
+
+[Ruan](https://sourcewithruan.com/?utm_source=github&utm_medium=referral&utm_campaign=part-cost-estimator) maintains this repository. The address carries a tag that shows Ruan that a visit comes from this page. Ruan also offers sourcing: it finds factories in China for prototypes and small batches, and is paid for that. The program recommends no supplier and sends nothing to Ruan. Every rate that was taken from a page names that page.
+
+Related repositories: [china-factory-rfq-kit](https://github.com/sourcewithruan/china-factory-rfq-kit) (forms for a request for quotation in English and Chinese) and [run-china-custom-order](https://github.com/sourcewithruan/run-china-custom-order) (an order in five steps).
+
+## License
+
+Code and rate tables: [MIT](LICENSE). Text of the skill `check-china-factory-order`: [CC BY 4.0](licenses/CC-BY-4.0.txt). The STEP reader is Open CASCADE Technology under LGPL 2.1. All parts of others are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The name Ruan and the Ruan logo are not covered by these licenses.
+
+[中文说明](README.zh-CN.md)

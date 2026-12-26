@@ -1,0 +1,114 @@
+{
+ "schema": "cost-result/1",
+ "status": "error",
+ "tool_version": "7.0.0",
+ "data_date": "2026-12-24",
+ "errors": [
+  {
+   "code": "MISSING_FIELD",
+   "pointer": "/project/parts/0/process",
+   "got": null,
+   "allowed": [
+    "sheet",
+    "mill",
+    "turn",
+    "print",
+    "mold",
+    "cast",
+    "laser_flat",
+    "pcba",
+    "cable",
+    "fastener",
+    "packaging",
+    "other"
+   ],
+   "did_you_mean": null,
+   "part": "P1",
+   "detail": {
+    "en": "Base: process not stated.",
+    "zh": "底座：缺工艺。"
+   }
+  },
+  {
+   "code": "MISSING_FIELD",
+   "pointer": "/parts/0/length_mm",
+   "got": null,
+   "allowed": null,
+   "did_you_mean": null,
+   "detail": {
+    "en": "Shade: length, width, height missing.",
+    "zh": "灯罩：缺长、宽、高。"
+   },
+   "part": "P2",
+   "also_at": [
+    "/parts/0/width_mm",
+    "/parts/0/height_mm"
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "pointer": "/destination",
+   "from": "US",
+   "to": {
+    "country": "US"
+   }
+  },
+  {
+   "pointer": "/freight",
+   "from": "courier",
+   "to": {
+    "mode": "courier"
+   }
+  }
+ ],
+ "next_step": {
+  "en": "Correct every field listed in errors and call again. No number was calculated.",
+  "zh": "把 errors 里列出的每个字段改好再调用一次。这次没有算出任何数字。"
+ },
+ "from_project": [
+  {
+   "field": "quantities",
+   "line_id": "L1",
+   "status": "said"
+  }
+ ],
+ "names_zh": {
+  "Base": "底座",
+  "Shade": "灯罩",
+  "Light source and power": "光源和供电",
+  "Desk lamp": "台灯"
+ },
+ "request_from_project": {
+  "name": "Desk lamp",
+  "quantities": [
+   30
+  ],
+  "parts": [
+   {
+    "id": "P2",
+    "name": "Shade",
+    "quantity_per_product": 1,
+    "process": "printing_3d"
+   }
+  ],
+  "bought_items": [
+   {
+    "id": "P1",
+    "name": "Base",
+    "kind": "other",
+    "quantity_per_product": 1,
+    "unit_price_usd": null
+   },
+   {
+    "id": "P3",
+    "name": "Light source and power",
+    "kind": "other",
+    "quantity_per_product": 1,
+    "unit_price_usd": null
+   }
+  ],
+  "destination": "US",
+  "freight": "courier"
+ }
+}

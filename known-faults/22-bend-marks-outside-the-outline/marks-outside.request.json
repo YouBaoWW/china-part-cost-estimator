@@ -1,0 +1,15 @@
+{
+ "parts": [
+  {
+   "file": "marks-outside.dxf",
+   "material": "AL_5052",
+   "thickness_mm": 1.5
+  }
+ ],
+ "quantities": [
+  100
+ ],
+ "destination": "US",
+ "freight": "ex_works",
+ "seller": "factory"
+}

@@ -1,0 +1,16 @@
+{
+ "parts": [
+  {
+   "file": "notch-1mm-past-the-edge.dxf",
+   "material": "AL_5052",
+   "thickness_mm": 1.5,
+   "close_gaps_mm": 4
+  }
+ ],
+ "quantities": [
+  100
+ ],
+ "destination": "DE",
+ "freight": "ex_works",
+ "seller": "factory"
+}
